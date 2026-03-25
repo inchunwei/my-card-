@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>林浚維 | 數位名片</title>
+    <style>
+        /* Notion 風格極簡排版 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #ffffff;
+            transition: background-color 0.5s ease;
+            cursor: pointer;
+        }
+
+        .card {
+            text-align: center;
+            padding: 40px 30px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            max-width: 350px;
+            width: 85%;
+            cursor: default;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        /* 大頭照互動與樣式：滑鼠移入會旋轉放大 */
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover; /* 確保照片不會變形 */
+            border: 2px solid #eaeaea;
+            transition: transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        .avatar:hover {
+            transform: rotate(360deg) scale(1.05);
+        }
+
+        h1 {
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin: 20px 0 10px;
+        }
+        p.subtitle {
+            font-size: 15px;
+            color: #777;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .btn {
+            display: block;
+            padding: 12px;
+            background-color: #f7f7f7;
+            color: #333;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 500;
+            border: 1px solid #eaeaea;
+            transition: all 0.2s ease;
+        }
+        .btn:hover {
+            background-color: #efefef;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="card">
+        <img src="https://i.ibb.co/hRY3CMpN/S-39338005.jpg" alt="林浚維" class="avatar">
+        
+        <h1>林浚維</h1>
+        <p class="subtitle">熱愛【跳舞】的【淡江】大學生</p>
+        
+        <div class="links">
+            <a href="#" class="btn" onclick="alert('跳轉到 Instagram!')">Instagram</a>
+            <a href="#" class="btn" onclick="alert('跳轉到 GitHub!')">GitHub</a>
+            <a href="#" class="btn" onclick="alert('開啟 Email!')">Email Me</a>
+        </div>
+    </div>
+
+    <script>
+        // 互動小 Vibe：點擊背景隨機切換粉嫩色系
+        document.body.addEventListener('click', function(event) {
+            if (!document.getElementById('card').contains(event.target)) {
+                const pastelColors = [
+                    '#FFD1DC', '#FFDFD3', '#FDFD96', 
+                    '#C1E1C1', '#AEC6CF', '#E6E6FA', '#F4C2C2'
+                ];
+                const randomColor = pastelColors[Math.floor(Math.random() * pastelColors.length)];
+                document.body.style.backgroundColor = randomColor;
+            }
+        });
+    </script>
+</body>
+</html>
